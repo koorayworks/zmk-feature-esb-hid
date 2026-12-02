@@ -28,6 +28,10 @@ if(CONFIG_ZMK_ESB_HID_STUDIO_RX)
   target_sources(app PRIVATE src/esb_hid_studio_rx.c)
 endif()
 
+if(CONFIG_ZMK_ESB_HID_RX_STUDIO_SETTINGS)
+  target_sources(app PRIVATE src/esb_hid_dongle_settings.c)
+endif()
+
 if(CONFIG_ZMK_ESB_HID_NOTIFY_RX)
   target_sources(app PRIVATE src/esb_hid_notify_rx.c)
 endif()

@@ -99,6 +99,23 @@ config ZMK_ESB_HID_STUDIO_RX
 	  ESB_HID_TYPE_STUDIO frames are written out to the CDC port.
 	  Requires the shield to provide the esb_studio_cdc node.
 
+config ZMK_ESB_HID_RX_STUDIO_SETTINGS
+	bool "Serve the receiver's own slot settings over Studio (Dongle Settings)"
+	depends on ZMK_ESB_HID_STUDIO_RX
+	default y
+	help
+	  Let the PC's Studio client manage this receiver itself —
+	  list its registered keyboard slots, switch the active
+	  slot, delete a registration, open a pairing window —
+	  through a custom Studio subsystem of the receiver's own
+	  ("mykeeb__esb_dongle", the Dongle Settings screen in
+	  MyKeebStudio). The forwarder appends the receiver's entry
+	  to the keyboard's list_custom_subsystems response and
+	  answers calls to it locally from the receiver's registry
+	  (the same public RX API the receiver UI uses); every
+	  other call is relayed to the keyboard exactly as before.
+	  Disable to make the forwarder a pure relay again.
+
 config ZMK_ESB_HID_NOTIFY_RX
 	bool "Deck notification channel (receiver side)"
 	depends on ZMK_ESB_HID_RECEIVER
